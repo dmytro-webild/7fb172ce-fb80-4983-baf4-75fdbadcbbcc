@@ -1,4 +1,4 @@
-import HeroBadgeCentered from "@/components/sections/hero/HeroBadgeCentered";
+import HeroScreenWell from "@/components/sections/hero/HeroScreenWell";
 import TeamHairlineCards from "@/components/sections/team/TeamHairlineCards";
 import PricingHairlineCards from "@/components/sections/pricing/PricingHairlineCards";
 import GalleryGlassScroll from "@/components/sections/gallery/GalleryGlassScroll";
@@ -21,8 +21,8 @@ export default function HomePage() {
         introDelay={1.4}
       />
 
-      <div id="hero" data-webild-section="HeroBadgeCentered" data-webild-section-id="HeroBadgeCentered-1" data-section="hero">
-        <HeroBadgeCentered
+      <div id="hero" data-webild-section="HeroScreenWell" data-webild-section-id="HeroScreenWell-1" data-section="hero">
+        <HeroScreenWell
           introDelay={1.4}
           badge={{
             label: "Federal",
@@ -69,8 +69,24 @@ export default function HomePage() {
               imageAlt: "Top view male self-care setting still life"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/dilligent-focused-tattoo-artist-is-creating-new-tattoo-young-woman-s-hand-tatoo-studio_613910-5857.jpg",
-              imageAlt: "Dilligent focused tattoo artist is creating new tattoo on young woman's hand at tatoo studio."
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-view-man-getting-haircut_23-2148506327.jpg",
+              imageAlt: "Close-up view of man getting a haircut"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/guy-barbershop_1157-7725.jpg",
+              imageAlt: "guy in the barbershop"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/man-getting-his-beard-shaved-with-razor_107420-94772.jpg",
+              imageAlt: "Man getting his beard shaved with razor"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/professional-barber-working-with-client-hairdressing-salon-styling-beard-with-trimmer_613910-18293.jpg",
+              imageAlt: "Styling beard with a trimmer"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/hair-scissors-comb-mustache_1379-461.jpg",
+              imageAlt: "mustache on chalkboard background"
             }
           ]}
         />
