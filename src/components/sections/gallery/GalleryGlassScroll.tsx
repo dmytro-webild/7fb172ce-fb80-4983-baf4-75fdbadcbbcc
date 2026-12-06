@@ -1,16 +1,15 @@
 import { ListChecks, SquareKanban, CalendarCheck, LineChart, UserPlus, type LucideIcon } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
-import Media from "@/components/kit/Media";
+import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type UseCase = { icon?: LucideIcon; title: string; description?: string; imageSrc: string; imageAlt?: string };
+export type UseCase = { icon?: LucideIcon; title: string; description?: string; imageSrc: string; imageAlt?: string; href?: string };
 
-type GalleryGlassScrollProps = {
+export type GalleryGlassScrollProps = {
   tag?: string;
   title?: string;
   titleMuted?: string;
@@ -67,46 +66,39 @@ const GalleryGlassScroll = ({
   ariaLabel,
   className,
 }: GalleryGlassScrollProps) => {
-  const header = (
-    <div className="mx-auto flex w-[var(--container)] flex-col gap-4">
-      {tag && (
-        <div className="flex items-center gap-2">
-          <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
-          <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent">{tag}</p>
-        </div>
-      )}
-      <TwoToneSweepTitle title={title} muted={titleMuted} className="text-[length:var(--text-h1)] font-medium leading-[1.08] tracking-[var(--heading-tracking)]" />
-      {description && <p className="max-w-[34rem] text-balance text-[length:var(--text-body-lg)] text-muted-foreground">{description}</p>}
-    </div>
-  );
+  const liquidItems: LiquidGlassItem[] = items.map((item) => ({
+    image: item.imageSrc,
+    title: item.title,
+    subtitle: item.description,
+    alt: item.imageAlt ?? item.title,
+    icon: item.icon,
+    href: item.href,
+  }));
 
   return (
-    <section data-scene aria-label={ariaLabel ?? tag ?? title} className={cn("relative overflow-x-clip", className)}>
-      <HorizontalScrollSection compact progress={false} header={header} headerClassName="max-w-none px-0" trackClassName="gap-4 px-[max(var(--gutter),calc((100vw-var(--max-w))/2))] md:gap-4">
-        {items.map((item, i) => {
-          const Icon = item.icon;
-          return (
-            <AppearOnScroll key={i} variant="fade" delay={(i % 4) * 0.08}>
-              <article className="kit-card flex w-[85vw] flex-col gap-4 p-6 lg:w-[min(46rem,62vw)] lg:flex-row lg:items-stretch lg:gap-6">
-                <div className="flex flex-col gap-4 lg:w-[38%] lg:shrink-0">
-                  {Icon && (
-                    <div className="kit-card flex size-10 items-center justify-center rounded-[0.625rem]">
-                      <Icon aria-hidden="true" strokeWidth={1.5} className="size-4 text-accent" />
-                    </div>
-                  )}
-                  <div className="flex flex-col gap-2 lg:mt-auto">
-                    <h3 className="text-balance text-[length:var(--text-h3)] font-medium leading-tight text-foreground">{item.title}</h3>
-                    {item.description && <p className="text-balance text-[length:var(--text-body)] leading-relaxed text-muted-foreground">{item.description}</p>}
-                  </div>
-                </div>
-                <div className="relative aspect-[4/3] min-w-0 flex-1 overflow-hidden rounded-[var(--radius)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_6%,transparent)] lg:aspect-auto lg:min-h-[17rem]">
-                  <Media src={item.imageSrc} alt={item.imageAlt ?? ""} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                </div>
-              </article>
-            </AppearOnScroll>
-          );
-        })}
-      </HorizontalScrollSection>
+    <section data-scene aria-label={ariaLabel ?? tag ?? title} className={cn("relative py-[var(--section-space)] text-foreground bg-background overflow-x-clip", className)}>
+      <div className="mx-auto w-[var(--container)] flex flex-col gap-8 md:gap-10">
+        <div className="flex flex-col items-center text-center gap-3">
+          {tag && (
+            <div className="flex items-center gap-2">
+              <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+              <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-mono text-accent">{tag}</p>
+            </div>
+          )}
+          <TwoToneSweepTitle
+            title={title}
+            muted={titleMuted}
+            className="text-[length:var(--text-h1)] font-medium leading-[1.08] tracking-[var(--heading-tracking)]"
+          />
+          {description && (
+            <p className="max-w-[34rem] text-balance text-[length:var(--text-body-lg)] text-muted-foreground">{description}</p>
+          )}
+        </div>
+
+        <AppearOnScroll variant="fade" delay={0.1}>
+          <LiquidGlassCarousel items={liquidItems} />
+        </AppearOnScroll>
+      </div>
     </section>
   );
 };
